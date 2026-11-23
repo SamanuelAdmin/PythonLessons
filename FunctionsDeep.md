@@ -27,14 +27,14 @@
 
 #### Запис:
 
-~Positional arguments~: 
+_Positional arguments_: 
 
 ``` python
 def function_name(pos_arg1, pos_arg2):
   ...
 ```
 
-~Keyword arguments~:
+_Keyword arguments_:
 
 ```python
 def function_name(kw_arg1=value1, kw_arg2=value2):
