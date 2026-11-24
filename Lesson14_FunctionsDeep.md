@@ -66,7 +66,7 @@ TypeError: pos_only_arg() got an unexpected keyword argument 'arg'
 >>>
 ```
 
-- _Функції kwd_only_arg можна передавати лише позиційні аргументи:_
+- _Функції kwd_only_arg можна передавати лише іменовані аргументи:_
 ```
 >>> def kwd_only_arg(*, arg):
 ...     print(arg)
@@ -150,6 +150,84 @@ function(10, 11, kwarg4=12, kwarg3=13)
 
 # OUTPUT: 10 11 13 12
 ```
+
+
+#### Lambda фуннкції
+Анонімні, або лямбда функції - це функції, які не мають ім'я, та створюються завдяки ключовому слову lambda.
+Зазвичай використовуються лише раз у функціях або методах, що приймають як один з аргументів функцію.
+
+_Синтаксис_:
+```python
+# creating function
+lambda function_arguments: condition
+
+# Example:
+power = lambda x: x ** 2
+
+# Example of usage
+y = power(1)
+new_list = list(
+  map(
+    [1, 2, 3, 4], power
+  )
+) # in this example we using lambda function for every element in the array
+
+Equivalent of:
+old_list = [1, 2, 3, 4]
+def power(x): return x**2
+
+# First version
+new_list = []
+for element in old_list:
+  new_list.append(power(element))
+
+# Second version
+new_list = [power(i) for i in old_list]
+```
+
+### Функції як аргументи
+Функцію можно також передати як аргумент, як і будь який інший об'єкт.
+Для цього потрібно вказати назву функції (без дужок) як аргумент фукнції при виклику, 
+або передати lambda фукнцію.
+В тілі функції таку функцію можна буде використовувати через аргумент, викликавши його як звичайну функцію.
+**Важливо! Такий підхід використовується в багатьох вбудованих функцій та методів Python, 
+таких як sorted, filter, map і т. д.**
+
+_Синтаксис_:
+```python
+def inner_function1(x):
+  return x + 10
+
+inner_function2 = lambda x: x + 11
+
+def outer_function(y, inner):
+  inner_res = inner(y)
+  return inner_res * y
+
+outer_function(11, inner_function1) 
+outer_function(12, inner_function2) 
+```
+
+### Рекурсія
+Рекурсія — це процес визначення чогось у межах самого себе. Прикладом у фізичному світі може бути розміщення
+двох дзеркал одне напроти одного. Будь-який об’єкт між ними відображатиметься рекурсивно.
+У Python ми знаємо, що функція може викликати інші функції. Функція може навіть викликати саму себе.
+Подібні типи конструкцій називаються рекурсивними функціями.
+
+_Приклад - функція вирахування факторіалу_
+```python
+def factorial(x):
+    if x == 1:
+        return 1
+    else:
+        return (x * factorial(x-1))
+num = 3
+print("The factorial of", num, "is", factorial(num))
+```
+
+**Важливо! Будь яку рекурсивну функцію можна записати без використання рекурсії!**
+**Важливо х2! Будь яка рекурсія має кінцеву кількість ітерацій, після чого буде викликано виключення.**
+Цк пов'язано з особливісттю обмеження стеку та стек-фреймами функцій.
 
 
 ### CODE PART
