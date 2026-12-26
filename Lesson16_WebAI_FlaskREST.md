@@ -73,3 +73,8 @@ def delete_book(book_id):
 if __name__ == '__main__':
     app.run(debug=True)
 ```
+
+### Testing REST api with CURL
+<code>curl -v http://localhost:8082/spring-rest/foos/9</code><br>
+<code>curl -d '{"id":9,"name":"baeldung"}' -H 'Content-Type: application/json' 
+  http://localhost:8082/spring-rest/foos/new</code>
