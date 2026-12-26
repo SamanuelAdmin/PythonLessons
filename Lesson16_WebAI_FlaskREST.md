@@ -74,7 +74,63 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
+### How to Use Blueprint in Flask Applications
+The main idea behind Blueprints is to organize a Flask application into separate modules, 
+each handling a specific feature with its own routes, templates, and static files. 
+This helps keep the application structured and reduces complexity.
+Additionally, these modules can not only be integrated into the main Flask
+app but also reused in other applications if needed.
+
+```
+/flask_app
+│── /app
+│   │── /routes
+│   │   │── __init__.py
+│   │   │── user_routes.py
+│   │── __init__.py
+│── run.py
+```
+
+- user_routes.py
+```python3
+from flask import Blueprint
+
+# Create a blueprint instance
+user_bp = Blueprint('user', __name__)
+
+@user_bp.route('/users')
+def get_users():
+    return {"message": "List of users"}
+```
+
+- __init__.py
+```python3
+from flask import Flask
+from app.routes.user_routes import user_bp  # Import blueprint
+
+def create_app():
+    app = Flask(__name__)
+    
+    # Register blueprint
+    app.register_blueprint(user_bp, url_prefix='/api')
+    
+    return app
+```
+
+- app.py
+```
+from app import create_app
+
+app = create_app()
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+
 ### Testing REST api with CURL
 <code>curl -v http://localhost:8082/spring-rest/foos/9</code><br>
 <code>curl -d '{"id":9,"name":"baeldung"}' -H 'Content-Type: application/json' 
-  http://localhost:8082/spring-rest/foos/new</code>
+  http://localhost:8082/spring-rest/foos/new</code><br>
+<code>curl -d @request.json -H 'Content-Type: application/json' 
+  -X PUT http://localhost:8082/spring-rest/foos/9</code>
